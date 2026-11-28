@@ -8,3 +8,4 @@ ASDA course portfolio. Each practical is recorded in its own commit.
 - [P04 — Refactoring and regression tests](docs/p04-refactoring.md)
 - [P05 — Bounded contexts](docs/p05-contexts.md)
 - [P06 — Module boundaries](docs/p06-modules.md)
+- [P07 — Capacity and HTTP API](docs/p07-api.md)

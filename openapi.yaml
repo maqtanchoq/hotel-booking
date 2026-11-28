@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info: {title: Hotel Booking, version: 1.0.0}
+paths:
+  /rooms:
+    get:
+      parameters:
+        - {name: arrival, in: query, required: true, schema: {type: string, format: date}}
+        - {name: departure, in: query, required: true, schema: {type: string, format: date}}
+      responses:
+        '200': {description: Available room identifiers}
+        '400': {description: Missing or invalid dates}
+  /reservations:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [guest, room, arrival, departure]
+              properties:
+                guest: {type: string}
+                room: {type: string}
+                arrival: {type: string, format: date}
+                departure: {type: string, format: date}
+      responses:
+        '201': {description: Confirmed reservation}
+        '400': {description: Invalid request}
+        '409': {description: Room unavailable}
+  /reservations/{id}:
+    parameters:
+      - {name: id, in: path, required: true, schema: {type: string}}
+    get:
+      responses:
+        '200': {description: Reservation details}
+        '404': {description: Unknown reservation}
+    delete:
+      responses:
+        '200': {description: Cancelled reservation}
+        '404': {description: Unknown reservation}
