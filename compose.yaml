@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: hotel
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel-local
+    command: [postgres, -c, "wal_level=replica", -c, "max_wal_senders=4", -c, "hba_file=/etc/hotel/pg_hba.conf"]
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - primary-data:/var/lib/postgresql/data
+      - ./db/pg_hba.conf:/etc/hotel/pg_hba.conf:ro
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/007.sql:ro
+      - ./db/009-exclusion.sql:/docker-entrypoint-initdb.d/009.sql:ro
+      - ./db/011-idempotency.sql:/docker-entrypoint-initdb.d/011.sql:ro
+      - ./db/012-replication.sql:/docker-entrypoint-initdb.d/012.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U hotel -d hotel"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+  replica:
+    image: postgres:17
+    user: postgres
+    depends_on:
+      db: {condition: service_healthy}
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        if [ ! -s /var/lib/postgresql/data/PG_VERSION ]; then
+          pg_basebackup -d "host=db port=5432 user=hotel_replica password=replica-local" -D /var/lib/postgresql/data -R -X stream -S hotel_replica
+        fi
+        exec postgres -c hba_file=/etc/hotel/pg_hba.conf -c hot_standby=on
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - replica-data:/var/lib/postgresql/data
+      - ./db/pg_hba.conf:/etc/hotel/pg_hba.conf:ro
+  cache:
+    image: redis:7
+    ports: ["127.0.0.1:6379:6379"]
+volumes:
+  primary-data:
+  replica-data:
