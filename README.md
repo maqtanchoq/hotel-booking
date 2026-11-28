@@ -5,3 +5,4 @@ ASDA course portfolio. Each practical is recorded in its own commit.
 - [P01 — Concert-ticket booking baseline](docs/p01-ticket-baseline.md)
 - [P02 — Process lifecycle lab](docs/p02-process-lifecycle.md)
 - [P03 — Requirements and first hotel model](docs/requirements.md)
+- [P04 — Refactoring and regression tests](docs/p04-refactoring.md)
