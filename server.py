@@ -8,6 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 from booking.cache import add_cache
 from booking.postgres import PostgresStore
 from booking.queue_sender import QueuedSender
+from booking.replica import ReplicaReads
 from hotel import Hotel, Stay
 
 
@@ -89,6 +90,13 @@ if __name__ == "__main__":
     try:
         hotel = Hotel(store=PostgresStore(dsn) if dsn else None, sender=sender)
         redis_url = os.environ.get("REDIS_URL")
-        serve(add_cache(hotel, redis_url) if redis_url else hotel)
+        if redis_url:
+            hotel = add_cache(hotel, redis_url)
+        replica_url = os.environ.get("REPLICA_DATABASE_URL")
+        if replica_url and dsn:
+            from psycopg import OperationalError
+
+            hotel = ReplicaReads(hotel, PostgresStore(replica_url), errors=(OperationalError,))
+        serve(hotel)
     finally:
         sender.close()

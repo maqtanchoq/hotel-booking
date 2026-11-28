@@ -13,3 +13,4 @@ ASDA course portfolio. Each practical is recorded in its own commit.
 - [P09 — Double-booking protection](docs/p09-concurrency.md)
 - [P10 — Bounded delivery queue](docs/p10-queue.md)
 - [P11 — Safe retries](docs/p11-retries.md)
+- [P12 — Replica reads](docs/p12-replica.md)
