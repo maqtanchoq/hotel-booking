@@ -2,10 +2,12 @@ from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
+import time
 from urllib.parse import parse_qs, urlsplit
 
 from booking.cache import add_cache
 from booking.postgres import PostgresStore
+from booking.queue_sender import QueuedSender
 from hotel import Hotel, Stay
 
 
@@ -79,6 +81,11 @@ def serve(hotel, host="127.0.0.1", port=8080):
 
 if __name__ == "__main__":
     dsn = os.environ.get("DATABASE_URL")
-    hotel = Hotel(store=PostgresStore(dsn) if dsn else None)
-    redis_url = os.environ.get("REDIS_URL")
-    serve(add_cache(hotel, redis_url) if redis_url else hotel)
+    delay = float(os.environ.get("SIMULATED_EMAIL_SECONDS", "0.05"))
+    sender = QueuedSender(lambda booking: time.sleep(delay))
+    try:
+        hotel = Hotel(store=PostgresStore(dsn) if dsn else None, sender=sender)
+        redis_url = os.environ.get("REDIS_URL")
+        serve(add_cache(hotel, redis_url) if redis_url else hotel)
+    finally:
+        sender.close()
