@@ -7,3 +7,4 @@ ASDA course portfolio. Each practical is recorded in its own commit.
 - [P03 — Requirements and first hotel model](docs/requirements.md)
 - [P04 — Refactoring and regression tests](docs/p04-refactoring.md)
 - [P05 — Bounded contexts](docs/p05-contexts.md)
+- [P06 — Module boundaries](docs/p06-modules.md)
