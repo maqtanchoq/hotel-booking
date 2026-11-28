@@ -30,11 +30,24 @@ class PostgresStore:
         return reservation_from_row(row)
 
     def save(self, booking):
-        with self.connect() as conn:
-            conn.execute(
-                """INSERT INTO reservations (id, guest, room, arrival, departure, status)
-                   VALUES (%s, %s, %s, %s, %s, %s)
-                   ON CONFLICT (id) DO UPDATE SET status = EXCLUDED.status""",
-                (booking.id, booking.guest, booking.room, booking.stay.start,
-                 booking.stay.end, booking.status),
-            )
+        from psycopg.errors import ExclusionViolation
+
+        try:
+            with self.connect() as conn:
+                if booking.status == "Cancelled":
+                    conn.execute("UPDATE reservations SET status = %s WHERE id = %s",
+                                 (booking.status, booking.id))
+                else:
+                    # Serialize room inserts before entering the GiST check.
+                    conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                                 (booking.room,))
+                    conn.execute(
+                        """INSERT INTO reservations (id, guest, room, arrival, departure, status)
+                           VALUES (%s, %s, %s, %s, %s, %s)""",
+                        (booking.id, booking.guest, booking.room, booking.stay.start,
+                         booking.stay.end, booking.status),
+                    )
+        except ExclusionViolation as error:
+            if error.diag.constraint_name == "reservations_no_overlap":
+                raise ValueError("Unavailable") from error
+            raise

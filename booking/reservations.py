@@ -1,5 +1,6 @@
 from dataclasses import dataclass
 from datetime import date
+from threading import Lock
 from typing import Protocol
 from uuid import uuid4
 
@@ -47,6 +48,7 @@ class InMemoryStore:
 
 class Hotel:
     def __init__(self, rooms=("R7", "R8"), store=None, sender=None):
+        self._writes = Lock()
         self.rooms = RoomCatalog(rooms)
         self.store = store if store is not None else InMemoryStore()
         self.sender = sender if sender is not None else SilentSender()
@@ -63,10 +65,11 @@ class Hotel:
             raise ValueError("InvalidDates")
         if room not in self.rooms.list_bookable():
             raise ValueError("UnknownRoom")
-        if room not in self.available(stay):
-            raise ValueError("Unavailable")
-        booking = Reservation(uuid4().hex, guest, room, stay)
-        self.store.save(booking)
+        with self._writes:
+            if room not in self.available(stay):
+                raise ValueError("Unavailable")
+            booking = Reservation(uuid4().hex, guest, room, stay)
+            self.store.save(booking)
         self.sender.send(booking)
         return booking
 
@@ -74,6 +77,7 @@ class Hotel:
         return self.store.get(booking_id)
 
     def cancel(self, booking_id):
-        booking = self.view(booking_id)
-        booking.status = "Cancelled"
-        self.store.save(booking)
+        with self._writes:
+            booking = self.view(booking_id)
+            booking.status = "Cancelled"
+            self.store.save(booking)
