@@ -11,3 +11,4 @@ ASDA course portfolio. Each practical is recorded in its own commit.
 - [P07 — Capacity and HTTP API](docs/p07-api.md)
 - [P08 — Redis cache](docs/p08-cache.md)
 - [P09 — Double-booking protection](docs/p09-concurrency.md)
+- [P10 — Bounded delivery queue](docs/p10-queue.md)
