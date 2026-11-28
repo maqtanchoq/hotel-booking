@@ -11,6 +11,8 @@ paths:
         '400': {description: Missing or invalid dates}
   /reservations:
     post:
+      parameters:
+        - {name: Idempotency-Key, in: header, schema: {type: string, maxLength: 128}}
       requestBody:
         required: true
         content:
@@ -26,7 +28,7 @@ paths:
       responses:
         '201': {description: Confirmed reservation}
         '400': {description: Invalid request}
-        '409': {description: Room unavailable}
+        '409': {description: Room unavailable or key reused with different request}
   /reservations/{id}:
     parameters:
       - {name: id, in: path, required: true, schema: {type: string}}

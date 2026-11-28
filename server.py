@@ -34,10 +34,13 @@ def app(hotel, method, target, body=None, headers=None):
             guest, room = body["guest"], body["room"]
             if not all(isinstance(value, str) and value.strip() for value in (guest, room)):
                 return 400, {"error": "InvalidInput"}
-            return 201, booking_data(hotel.book(guest, room, stay_from(body)))
+            key = (headers or {}).get("Idempotency-Key")
+            if key is not None and (not key.strip() or len(key) > 128):
+                return 400, {"error": "InvalidIdempotencyKey"}
+            return 201, booking_data(hotel.book(guest, room, stay_from(body), key=key))
         except ValueError as error:
             outcome = str(error)
-            if outcome == "Unavailable":
+            if outcome in ("Unavailable", "IdempotencyKeyConflict"):
                 return 409, {"error": outcome}
             return 400, {"error": outcome if outcome in ("UnknownRoom", "InvalidDates") else "InvalidInput"}
         except (KeyError, TypeError):

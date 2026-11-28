@@ -33,8 +33,8 @@ class CachedSearch:
             # A disconnected cache can serve old search results until their TTL.
             pass
 
-    def book(self, guest, room, stay):
-        reservation = self.hotel.book(guest, room, stay)
+    def book(self, guest, room, stay, key=None):
+        reservation = self.hotel.book(guest, room, stay, key=key)
         self._invalidate()
         return reservation
 

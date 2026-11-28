@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from threading import Lock
 from typing import Protocol
@@ -49,6 +49,8 @@ class InMemoryStore:
 class Hotel:
     def __init__(self, rooms=("R7", "R8"), store=None, sender=None):
         self._writes = Lock()
+        self._idempotency_lock = Lock()
+        self._idempotency = {}
         self.rooms = RoomCatalog(rooms)
         self.store = store if store is not None else InMemoryStore()
         self.sender = sender if sender is not None else SilentSender()
@@ -60,7 +62,7 @@ class Hotel:
                     if booking.status == "Confirmed" and booking.stay.overlaps(stay)}
         return [room for room in self.rooms.list_bookable() if room not in occupied]
 
-    def book(self, guest, room, stay):
+    def _reserve(self, guest, room, stay):
         if stay.start >= stay.end:
             raise ValueError("InvalidDates")
         if room not in self.rooms.list_bookable():
@@ -70,7 +72,31 @@ class Hotel:
                 raise ValueError("Unavailable")
             booking = Reservation(uuid4().hex, guest, room, stay)
             self.store.save(booking)
-        self.sender.send(booking)
+        return booking
+
+    def book(self, guest, room, stay, key=None):
+        if key is None:
+            booking = self._reserve(guest, room, stay)
+            created = True
+        else:
+            fingerprint = [guest, room, stay.start.isoformat(), stay.end.isoformat()]
+            if hasattr(self.store, "book_once"):
+                def perform(store):
+                    return Hotel(self.rooms.list_bookable(), store=store)._reserve(guest, room, stay)
+
+                booking, created = self.store.book_once(key, fingerprint, perform)
+            else:
+                with self._idempotency_lock:
+                    saved = self._idempotency.get(key)
+                    if saved is not None:
+                        if saved[0] != fingerprint:
+                            raise ValueError("IdempotencyKeyConflict")
+                        return replace(saved[1])
+                    booking = self._reserve(guest, room, stay)
+                    self._idempotency[key] = (fingerprint, replace(booking))
+                    created = True
+        if created:
+            self.sender.send(booking)
         return booking
 
     def view(self, booking_id):

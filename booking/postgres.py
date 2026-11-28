@@ -1,3 +1,6 @@
+from contextlib import contextmanager
+from datetime import date
+
 from booking.reservations import Reservation, Stay
 
 
@@ -51,3 +54,35 @@ class PostgresStore:
             if error.diag.constraint_name == "reservations_no_overlap":
                 raise ValueError("Unavailable") from error
             raise
+
+
+    def book_once(self, key, fingerprint, operation):
+        from psycopg.types.json import Jsonb
+
+        with self.connect() as conn:
+            claim = conn.execute(
+                """INSERT INTO booking_idempotency (key, fingerprint)
+                   VALUES (%s, %s) ON CONFLICT (key) DO NOTHING RETURNING key""",
+                (key, Jsonb(fingerprint)),
+            ).fetchone()
+            if claim is None:
+                saved, result = conn.execute(
+                    "SELECT fingerprint, result FROM booking_idempotency WHERE key = %s", (key,)
+                ).fetchone()
+                if saved != fingerprint:
+                    raise ValueError("IdempotencyKeyConflict")
+                result[3:5] = map(date.fromisoformat, result[3:5])
+                return reservation_from_row(result), False
+
+            @contextmanager
+            def shared_connection():
+                yield conn
+
+            store = object.__new__(PostgresStore)
+            store.connect = shared_connection
+            booking = operation(store)
+            result = [booking.id, booking.guest, booking.room, booking.stay.start.isoformat(),
+                      booking.stay.end.isoformat(), booking.status]
+            conn.execute("UPDATE booking_idempotency SET result = %s WHERE key = %s",
+                         (Jsonb(result), key))
+            return booking, True
