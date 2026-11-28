@@ -4,6 +4,7 @@ import json
 import os
 from urllib.parse import parse_qs, urlsplit
 
+from booking.cache import add_cache
 from booking.postgres import PostgresStore
 from hotel import Hotel, Stay
 
@@ -78,4 +79,6 @@ def serve(hotel, host="127.0.0.1", port=8080):
 
 if __name__ == "__main__":
     dsn = os.environ.get("DATABASE_URL")
-    serve(Hotel(store=PostgresStore(dsn) if dsn else None))
+    hotel = Hotel(store=PostgresStore(dsn) if dsn else None)
+    redis_url = os.environ.get("REDIS_URL")
+    serve(add_cache(hotel, redis_url) if redis_url else hotel)
