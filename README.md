@@ -6,3 +6,4 @@ ASDA course portfolio. Each practical is recorded in its own commit.
 - [P02 — Process lifecycle lab](docs/p02-process-lifecycle.md)
 - [P03 — Requirements and first hotel model](docs/requirements.md)
 - [P04 — Refactoring and regression tests](docs/p04-refactoring.md)
+- [P05 — Bounded contexts](docs/p05-contexts.md)
