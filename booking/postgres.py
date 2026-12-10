@@ -10,10 +10,10 @@ def reservation_from_row(row):
 
 
 class PostgresStore:
-    def __init__(self, dsn):
+    def __init__(self, dsn, connect_timeout=5):
         import psycopg
 
-        self.connect = lambda: psycopg.connect(dsn)
+        self.connect = lambda: psycopg.connect(dsn, connect_timeout=connect_timeout)
 
     def all(self):
         with self.connect() as conn:

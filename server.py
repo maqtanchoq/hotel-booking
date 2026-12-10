@@ -22,7 +22,9 @@ def booking_data(booking):
             "status": booking.status}
 
 
-def app(hotel, method, target, body=None, headers=None):
+def app(hotel, method, target, body=None, headers=None, response_headers=None):
+    if response_headers is None:
+        response_headers = {}
     request = urlsplit(target)
     if method == "GET" and request.path == "/rooms":
         fields = {k: values[0] for k, values in parse_qs(request.query).items()}
@@ -38,7 +40,10 @@ def app(hotel, method, target, body=None, headers=None):
             key = (headers or {}).get("Idempotency-Key")
             if key is not None and (not key.strip() or len(key) > 128):
                 return 400, {"error": "InvalidIdempotencyKey"}
-            return 201, booking_data(hotel.book(guest, room, stay_from(body), key=key))
+            booking = hotel.book(guest, room, stay_from(body), key=key)
+            if isinstance(hotel, ReplicaReads):
+                response_headers["Set-Cookie"] = hotel.write_cookie()
+            return 201, booking_data(booking)
         except ValueError as error:
             outcome = str(error)
             if outcome in ("Unavailable", "IdempotencyKeyConflict"):
@@ -48,9 +53,18 @@ def app(hotel, method, target, body=None, headers=None):
             return 400, {"error": "InvalidInput"}
     parts = request.path.strip("/").split("/")
     if len(parts) == 2 and parts[0] == "reservations" and method in ("GET", "DELETE"):
+        if method == "GET" and isinstance(hotel, ReplicaReads):
+            booking, source = hotel.read(parts[1], (headers or {}).get("Cookie", ""))
+            response_headers["Hotel-Read-From"] = source
+            response_headers["Cache-Control"] = "private, no-store"
+            if booking is None:
+                return 404, {"error": "NotFound"}
+            return 200, booking_data(booking)
         try:
             if method == "DELETE":
                 hotel.cancel(parts[1])
+                if isinstance(hotel, ReplicaReads):
+                    response_headers["Set-Cookie"] = hotel.write_cookie()
             return 200, booking_data(hotel.view(parts[1]))
         except KeyError:
             return 404, {"error": "NotFound"}
@@ -61,19 +75,24 @@ def serve(hotel, host="127.0.0.1", port=8080):
     class Handler(BaseHTTPRequestHandler):
         def handle_request(self):
             body = None
+            response_headers = {}
             try:
                 if self.command == "POST":
                     size = int(self.headers.get("Content-Length", "0"))
                     if not 0 < size <= 16_384:
                         raise ValueError("Invalid length")
                     body = json.loads(self.rfile.read(size))
-                status, result = app(hotel, self.command, self.path, body, self.headers)
+                status, result = app(
+                    hotel, self.command, self.path, body, self.headers, response_headers
+                )
             except (ValueError, UnicodeDecodeError):
                 status, result = 400, {"error": "InvalidBody"}
             payload = json.dumps(result).encode()
             self.send_response(status)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(payload)))
+            for name, value in response_headers.items():
+                self.send_header(name, value)
             self.end_headers()
             self.wfile.write(payload)
 
@@ -96,7 +115,11 @@ if __name__ == "__main__":
         if replica_url and dsn:
             from psycopg import OperationalError
 
-            hotel = ReplicaReads(hotel, PostgresStore(replica_url), errors=(OperationalError,))
+            cookie_secret = os.environ.get("HOTEL_COOKIE_SECRET", "").encode()
+            hotel = ReplicaReads(
+                hotel, PostgresStore(replica_url, connect_timeout=2),
+                errors=(OperationalError,), secret=cookie_secret,
+            )
         serve(hotel)
     finally:
         sender.close()

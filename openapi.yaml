@@ -26,7 +26,10 @@ paths:
                 arrival: {type: string, format: date}
                 departure: {type: string, format: date}
       responses:
-        '201': {description: Confirmed reservation}
+        '201':
+          description: Confirmed reservation
+          headers:
+            Set-Cookie: {$ref: '#/components/headers/WriteCookie'}
         '400': {description: Invalid request}
         '409': {description: Room unavailable or key reused with different request}
   /reservations/{id}:
@@ -34,9 +37,26 @@ paths:
       - {name: id, in: path, required: true, schema: {type: string}}
     get:
       responses:
-        '200': {description: Reservation details}
-        '404': {description: Unknown reservation}
+        '200':
+          description: Reservation details
+          headers:
+            Hotel-Read-From: {$ref: '#/components/headers/ReadSource'}
+        '404':
+          description: Reservation not found in the selected database
+          headers:
+            Hotel-Read-From: {$ref: '#/components/headers/ReadSource'}
     delete:
       responses:
-        '200': {description: Cancelled reservation}
+        '200':
+          description: Cancelled reservation
+          headers:
+            Set-Cookie: {$ref: '#/components/headers/WriteCookie'}
         '404': {description: Unknown reservation}
+components:
+  headers:
+    WriteCookie:
+      description: Five-second read-your-writes marker when a replica is configured.
+      schema: {type: string}
+    ReadSource:
+      description: Database that returned the response when a replica is configured.
+      schema: {type: string, enum: [primary, replica]}

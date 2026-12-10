@@ -1,15 +1,27 @@
-# P12 — Replica reads and read-your-writes
+# P12 — Read replica va read-your-writes
 
-Run docker compose up -d. The primary is on 5432, the read-only standby on 5433, and Redis on 6379. Use DATABASE_URL and REPLICA_DATABASE_URL with the hotel database and local lab credentials from compose.yaml. Apply the migrations manually if using an existing primary volume.
+PostgreSQL asosiy bazasi 5432-portda, o‘qish replikasi 5433-portda. Redis 6379-portda. Yangi lab muhitida quyidagi buyruqlarni loyiha papkasida bajaring.
 
-Run this query on the primary after a burst of reservations and again after catch-up:
+```powershell
+docker compose up -d db replica cache
+python -m pip install -r requirements.txt
+$env:DATABASE_URL = 'postgresql://hotel:hotel-local@127.0.0.1:5432/hotel'
+$env:REPLICA_DATABASE_URL = 'postgresql://hotel:hotel-local@127.0.0.1:5433/hotel'
+$env:REDIS_URL = 'redis://127.0.0.1:6379'
+python server.py
+```
 
-    SELECT application_name, state, replay_lag,
-           pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn) AS bytes_behind
-    FROM pg_stat_replication;
+API 8080-portda ishlaydi. Bir bronni yaratib, javobdagi ID bilan ikkita o‘qishni solishtiring. Birinchi so‘rov cookie yubormaydi. Ikkinchi so‘rovda POST bergan cookie ishlatiladi.
 
-A missing replication row differs from zero bytes behind. replay_lag can be null during idle periods. The physical slot retains WAL while the standby is disconnected, so monitor retained WAL.
+```powershell
+curl.exe -i -c hotel.cookies -H 'Content-Type: application/json' --data-binary '@docs/requests/booking.json' http://localhost:8080/reservations
+curl.exe -i http://localhost:8080/reservations/BRON_ID
+curl.exe -i -b hotel.cookies http://localhost:8080/reservations/BRON_ID
+```
 
-The application routes recent booking and cancellation lookups to the primary by reservation ID for five seconds. It otherwise prefers the replica and falls back on a missing row or connection error. A replica delayed beyond five seconds can show an old status. Pins are process-local. The test models stale, pinned and caught-up reads. A native PostgreSQL 17.12 streaming test paused replay and measured 16,808 WAL bytes behind. The routed read saw the committed primary row while the standby lacked it. After replay resumed the standby caught up to 0 bytes and returned the same row. The native test seeded the standby from an offline copy. Docker Compose itself was not executed.
+Tajriba yaqqol ko‘rinishi uchun replikada `SELECT pg_wal_replay_pause();` bajariladi. POST javobidan so‘ng cookie bilan yuborilgan GET besh soniya ichida asosiy bazadan 200 oladi. Cookie’siz GET replikadan 404 olishi mumkin. Yangi terminal ochib ID yozishga ketadigan vaqt oynadan oshsa, bu ikki so‘rovni oldindan tayyorlangan skript yordamida yuboring. Tajribadan so‘ng replikada `SELECT pg_wal_replay_resume();` bajaring.
 
-[Course brief](https://teaching.ultimerinc.com/#/P12/welcome)
+- [Lag o‘lchovlari va nosozlik tajribasi](replica-lag.md)
+- [ADR-006 — O‘qish yo‘nalishi](adr-006-read-replica.md)
+- [Yo‘nalish va nosozlik chizmalari](p12-architecture.drawio)
+- [Kurs taqdimoti](https://teaching.ultimerinc.com/#/P12/welcome)
