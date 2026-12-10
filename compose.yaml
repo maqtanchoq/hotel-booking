@@ -5,7 +5,7 @@ services:
       POSTGRES_DB: hotel
       POSTGRES_USER: hotel
       POSTGRES_PASSWORD: hotel-local
-    command: [postgres, -c, "wal_level=replica", -c, "max_wal_senders=4", -c, "hba_file=/etc/hotel/pg_hba.conf"]
+    command: [postgres, -c, "wal_level=replica", -c, "max_wal_senders=4", -c, "max_prepared_transactions=16", -c, "hba_file=/etc/hotel/pg_hba.conf"]
     ports: ["127.0.0.1:5432:5432"]
     volumes:
       - primary-data:/var/lib/postgresql/data
@@ -30,7 +30,7 @@ services:
         if [ ! -s /var/lib/postgresql/data/PG_VERSION ]; then
           pg_basebackup -d "host=db port=5432 user=hotel_replica password=replica-local application_name=hotel_replica" -D /var/lib/postgresql/data -R -X stream -S hotel_replica
         fi
-        exec postgres -c hba_file=/etc/hotel/pg_hba.conf -c hot_standby=on
+        exec postgres -c hba_file=/etc/hotel/pg_hba.conf -c hot_standby=on -c max_prepared_transactions=16
     ports: ["127.0.0.1:5433:5432"]
     volumes:
       - replica-data:/var/lib/postgresql/data
@@ -38,6 +38,17 @@ services:
   cache:
     image: redis:7
     ports: ["127.0.0.1:6379:6379"]
+  payments:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: payments
+      POSTGRES_USER: hotel
+      POSTGRES_PASSWORD: hotel-local
+    command: [postgres, -c, "max_prepared_transactions=16"]
+    ports: ["127.0.0.1:5434:5432"]
+    volumes:
+      - payment-data:/var/lib/postgresql/data
 volumes:
   primary-data:
   replica-data:
+  payment-data:
