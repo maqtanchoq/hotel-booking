@@ -1,1 +1,483 @@
-<mxfile><diagram id="p0" name="Use cases"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="n0" value="Guest" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n1" value="Receptionist" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n2" value="Search free rooms" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="560" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n3" value="Book a room" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="n4" value="View booking" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="n5" value="Cancel booking" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="560" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="e0" edge="1" parent="1" source="n0" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e1" edge="1" parent="1" source="n0" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e2" edge="1" parent="1" source="n0" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e3" edge="1" parent="1" source="n0" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e4" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e5" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e6" edge="1" parent="1" source="n1" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e7" edge="1" parent="1" source="n1" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram id="p1" name="Classes"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="n0" value="Guest" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n1" value="Room" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n2" value="Reservation: id, status" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="560" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n3" value="Stay: start, end; overlaps()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="n4" value="Hotel: available(), book(), cancel(), view()" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="e0" edge="1" parent="1" source="n0" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e1" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e2" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e3" edge="1" parent="1" source="n4" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram id="p2" name="Sequence - book"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="n0" value="Guest: request R7" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n1" value="API: validate input" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n2" value="Hotel: check availability" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="560" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n3" value="Store: save confirmed booking" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="n4" value="API: return booking ID" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="e0" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e1" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e2" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e3" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram id="p3" name="Activity - book"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="n0" value="Start" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n1" value="Dates valid?" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n2" value="Room available?" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="560" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n3" value="Save and confirm" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="n4" value="InvalidDates" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="n5" value="Unavailable" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="560" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="e0" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e1" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e2" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e3" edge="1" parent="1" source="n1" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e4" edge="1" parent="1" source="n2" target="n5"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram><diagram id="p4" name="Sequence - race"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="n0" value="Maya checks: free" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n1" value="Omar checks: free" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n2" value="Maya saves" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="560" y="40" width="202" height="54" as="geometry"/></mxCell><mxCell id="n3" value="Omar saves" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="30" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="n4" value="Two overlapping rows" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="295" y="195" width="202" height="54" as="geometry"/></mxCell><mxCell id="e0" edge="1" parent="1" source="n0" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e1" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e2" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e3" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="page-0" name="Use cases">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Use cases" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Mehmon va resepshn bir xil bronlash funksiyalaridan foydalanadi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="boundary" value="Hotel Booking" style="swimlane;html=0;startSize=34;fillColor=#E6F0FF;swimlaneFillColor=#F8FBFF;strokeColor=#28599A;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="260" y="130" width="580" height="460" />
+        </mxCell>
+        <mxCell id="guest" value="Mehmon" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="318" width="100" height="90" />
+        </mxCell>
+        <mxCell id="desk" value="Resepshn" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="945" y="318" width="100" height="90" />
+        </mxCell>
+        <mxCell id="search" value="Bo‘sh xona izlash" style="ellipse;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="413" y="182" width="274" height="59" />
+        </mxCell>
+        <mxCell id="edge-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="guest" target="search">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="desk" target="search">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="book" value="Xonani bron qilish" style="ellipse;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="413" y="274" width="274" height="59" />
+        </mxCell>
+        <mxCell id="edge-11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="guest" target="book">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="desk" target="book">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="view" value="Bron holatini ko‘rish" style="ellipse;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="413" y="366" width="274" height="59" />
+        </mxCell>
+        <mxCell id="edge-14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="guest" target="view">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="desk" target="view">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="cancel" value="Bronni bekor qilish" style="ellipse;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="413" y="458" width="274" height="59" />
+        </mxCell>
+        <mxCell id="edge-17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="guest" target="cancel">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="desk" target="cancel">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="R1–R5 talablaridagi funksiyalar. Ustma-ust kunlarni tekshirish bronlashning ichki qoidasi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-1" name="Classes">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Classes" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="P03 dizayn modeli. Klass nomlari kurs tilida, mas’uliyatlar loyiha kontekstida berilgan." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="guest" value="Guest&#10;─────────&#10;name · email" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="145" width="240" height="100" />
+        </mxCell>
+        <mxCell id="res" value="Reservation&#10;─────────&#10;id · guest · room · stay · status&#10;cancel()" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="145" width="240" height="100" />
+        </mxCell>
+        <mxCell id="room" value="Room&#10;─────────&#10;number · type" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="145" width="240" height="100" />
+        </mxCell>
+        <mxCell id="stay" value="DateRange&#10;─────────&#10;check_in · check_out&#10;overlaps()" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F1EAF8;strokeColor=#694D87;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="335" width="240" height="100" />
+        </mxCell>
+        <mxCell id="state" value="«enumeration» ReservationStatus&#10;─────────&#10;Confirmed · Cancelled" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="335" width="240" height="100" />
+        </mxCell>
+        <mxCell id="svc" value="BookingService&#10;─────────&#10;reserve() · search() · cancel() · find()" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="335" width="240" height="100" />
+        </mxCell>
+        <mxCell id="store" value="ReservationStore&#10;─────────&#10;has_overlap() · save() · find()" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="520" width="240" height="100" />
+        </mxCell>
+        <mxCell id="sender" value="EmailSender&#10;─────────&#10;send_confirmation()" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="520" width="240" height="100" />
+        </mxCell>
+        <mxCell id="edge-12" value="1 : 0..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="guest" target="res">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-13" value="0..* : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="res" target="room">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-14" value="1 : 1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=none;" edge="1" parent="1" source="res" target="stay">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-15" value="status" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="res" target="state">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-16" value="yaratadi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="svc" target="res">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-17" value="saqlaydi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="svc" target="store">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-18" value="tasdiqlaydi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="svc" target="sender">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="P03 minimal Python modeli va keyingi refaktoringda klasslarning ayrim mas’uliyatlari modul va adapterlarga ko‘chgan." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-2" name="Sequence - book">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Sequence - book" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Maya R7 xonasini 12–14-noyabr uchun band qiladi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="participant-0" value="Maya" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="143" width="156" height="52" />
+        </mxCell>
+        <mxCell id="line-0" value="" style="shape=line;direction=south;strokeColor=#8FA0B4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="195" width="1" height="385" />
+        </mxCell>
+        <mxCell id="point-0-0" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="233" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-1" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="290" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-2" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="347" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-3" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="404" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-4" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="461" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-5" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="518" width="1" height="1" />
+        </mxCell>
+        <mxCell id="participant-1" value="BookingService" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="329" y="143" width="156" height="52" />
+        </mxCell>
+        <mxCell id="line-1" value="" style="shape=line;direction=south;strokeColor=#8FA0B4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="195" width="1" height="385" />
+        </mxCell>
+        <mxCell id="point-1-0" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="233" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-1" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="290" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-2" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="347" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-3" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="404" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-4" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="461" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-5" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="518" width="1" height="1" />
+        </mxCell>
+        <mxCell id="participant-2" value="ReservationStore" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="608" y="143" width="156" height="52" />
+        </mxCell>
+        <mxCell id="line-2" value="" style="shape=line;direction=south;strokeColor=#8FA0B4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="195" width="1" height="385" />
+        </mxCell>
+        <mxCell id="point-2-0" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="233" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-1" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="290" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-2" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="347" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-3" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="404" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-4" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="461" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-5" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="518" width="1" height="1" />
+        </mxCell>
+        <mxCell id="participant-3" value="EmailSender" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="887" y="143" width="156" height="52" />
+        </mxCell>
+        <mxCell id="line-3" value="" style="shape=line;direction=south;strokeColor=#8FA0B4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="195" width="1" height="385" />
+        </mxCell>
+        <mxCell id="point-3-0" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="233" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-1" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="290" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-2" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="347" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-3" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="404" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-4" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="461" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-5" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="518" width="1" height="1" />
+        </mxCell>
+        <mxCell id="edge-36" value="1 · reserve(Maya, R7, 12–14)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="point-0-0" target="point-1-0">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-37" value="2 · has_overlap(R7, stay)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="point-1-1" target="point-2-1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-38" value="3 · false" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="point-2-2" target="point-1-2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-39" value="4 · save(Confirmed)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="point-1-3" target="point-2-3">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-40" value="5 · send_confirmation()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="point-1-4" target="point-3-4">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-41" value="6 · Accepted, R101" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="point-1-5" target="point-0-5">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Vaqt yuqoridan pastga yuradi. Punktir chiziq avvalgi chaqiruv javobini bildiradi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-3" name="Sequence - cancel">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Sequence - cancel" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Maya mavjud R101 bronini bekor qiladi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="participant-0" value="Maya" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="143" width="156" height="52" />
+        </mxCell>
+        <mxCell id="line-0" value="" style="shape=line;direction=south;strokeColor=#8FA0B4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="195" width="1" height="385" />
+        </mxCell>
+        <mxCell id="point-0-0" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="233" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-1" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="290" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-2" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="347" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-3" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="404" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-4" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="461" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-0-5" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="128" y="518" width="1" height="1" />
+        </mxCell>
+        <mxCell id="participant-1" value="BookingService" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="329" y="143" width="156" height="52" />
+        </mxCell>
+        <mxCell id="line-1" value="" style="shape=line;direction=south;strokeColor=#8FA0B4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="195" width="1" height="385" />
+        </mxCell>
+        <mxCell id="point-1-0" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="233" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-1" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="290" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-2" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="347" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-3" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="404" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-4" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="461" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-1-5" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="518" width="1" height="1" />
+        </mxCell>
+        <mxCell id="participant-2" value="ReservationStore" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="608" y="143" width="156" height="52" />
+        </mxCell>
+        <mxCell id="line-2" value="" style="shape=line;direction=south;strokeColor=#8FA0B4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="195" width="1" height="385" />
+        </mxCell>
+        <mxCell id="point-2-0" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="233" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-1" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="290" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-2" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="347" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-3" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="404" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-4" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="461" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-2-5" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="686" y="518" width="1" height="1" />
+        </mxCell>
+        <mxCell id="participant-3" value="R101 Reservation" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="887" y="143" width="156" height="52" />
+        </mxCell>
+        <mxCell id="line-3" value="" style="shape=line;direction=south;strokeColor=#8FA0B4;dashed=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="195" width="1" height="385" />
+        </mxCell>
+        <mxCell id="point-3-0" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="233" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-1" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="290" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-2" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="347" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-3" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="404" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-4" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="461" width="1" height="1" />
+        </mxCell>
+        <mxCell id="point-3-5" value="" style="fillOpacity=0;strokeOpacity=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="965" y="518" width="1" height="1" />
+        </mxCell>
+        <mxCell id="edge-36" value="1 · cancel(R101)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="point-0-0" target="point-1-0">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-37" value="2 · find(R101)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="point-1-1" target="point-2-1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-38" value="3 · reservation R101" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="point-2-2" target="point-1-2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-39" value="4 · cancel()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="point-1-3" target="point-3-3">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-40" value="5 · Cancelled" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="point-3-4" target="point-1-4">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-41" value="6 · Bekor qilindi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="point-1-5" target="point-0-5">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Bekor qilingan bron saqlanadi. R7 xonasi o‘sha kunlar uchun yana mavjud bo‘ladi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-4" name="Activity - book">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Activity - book" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="To‘g‘ri bronlash oqimi. Har bir qarorning Ha va Yo‘q tarmog‘i belgilangan." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="start" value="Boshlash" style="ellipse;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="444" y="130" width="200" height="45" />
+        </mxCell>
+        <mxCell id="valid" value="Sanalar to‘g‘rimi?" style="rhombus;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="429" y="222" width="236" height="90" />
+        </mxCell>
+        <mxCell id="free" value="Xona bo‘shmi?" style="rhombus;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="429" y="369" width="236" height="90" />
+        </mxCell>
+        <mxCell id="invalid" value="InvalidDates" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FAE7E7;strokeColor=#A53838;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="228" width="220" height="70" />
+        </mxCell>
+        <mxCell id="blocked" value="Unavailable" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FAE7E7;strokeColor=#A53838;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="815" y="380" width="220" height="70" />
+        </mxCell>
+        <mxCell id="confirm" value="Bronni saqlash va tasdiqlash" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="407" y="510" width="280" height="62" />
+        </mxCell>
+        <mxCell id="edge-10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="start" target="valid">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-11" value="Yo‘q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="valid" target="invalid">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" value="Ha" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="valid" target="free">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-13" value="Yo‘q" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="free" target="blocked">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-14" value="Ha" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="free" target="confirm">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Boshlanish kuni kiradi, chiqish kuni kirmaydi. 12–14 va 14–16-noyabr bronlari bir-biriga to‘qnashmaydi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-5" name="Classes - after">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Classes - after" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="P04 refaktoring. Xizmat saqlash va yuborish interfeyslariga bog‘lanadi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="hotel" value="Hotel&#10;Bronlash qoidalari va ish oqimi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="145" width="236" height="78" />
+        </mxCell>
+        <mxCell id="store" value="«protocol» ReservationStore&#10;all() · get() · save()" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1EAF8;strokeColor=#694D87;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="125" y="345" width="300" height="78" />
+        </mxCell>
+        <mxCell id="msg" value="«protocol» NotificationSender&#10;send()" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1EAF8;strokeColor=#694D87;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="675" y="345" width="300" height="78" />
+        </mxCell>
+        <mxCell id="mem" value="InMemoryStore&#10;Test uchun almashtiriladigan adapter" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="125" y="515" width="300" height="78" />
+        </mxCell>
+        <mxCell id="silent" value="SilentSender / test sender&#10;Yuborish adapteri" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="675" y="515" width="300" height="78" />
+        </mxCell>
+        <mxCell id="edge-9" value="foydalanadi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="hotel" target="store">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-10" value="foydalanadi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="hotel" target="msg">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-11" value="amalga oshiradi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="mem" target="store">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" value="amalga oshiradi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="silent" target="msg">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Saqlash yoki xabar yetkazish usuli o‘zgarganda bron qoidalari shu interfeyslar ortida qoladi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

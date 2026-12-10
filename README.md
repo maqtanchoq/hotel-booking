@@ -1,6 +1,6 @@
 ﻿# Hotel booking
 
-ASDA course portfolio. Each practical is recorded in its own commit.
+ASDA course portfolio. The course progression and how to demonstrate it are described in the [Uzbek walkthrough](docs/loyiha-tushuntirishi.md).
 
 - [P01 — Concert-ticket booking baseline](docs/p01-ticket-baseline.md)
 - [P02 — Process lifecycle lab](docs/p02-process-lifecycle.md)
@@ -14,3 +14,7 @@ ASDA course portfolio. Each practical is recorded in its own commit.
 - [P10 — Bounded delivery queue](docs/p10-queue.md)
 - [P11 — Safe retries](docs/p11-retries.md)
 - [P12 — Replica reads](docs/p12-replica.md)
+- [P12b — Two-phase commit](docs/p12b-two-phase-commit.md)
+- [P12c — Outbox, saga and version conflicts](docs/p12c-outbox-saga.md)
+
+Editable diagrams: [UML](docs/diagrams.drawio), [context map](docs/context-map.drawio), [P12 series](docs/p12-architecture.drawio).

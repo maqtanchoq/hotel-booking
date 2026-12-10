@@ -1,1 +1,41 @@
-<mxfile><diagram name="Hotel context map"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="n0" value="Rooms: room catalogue" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="50" y="40" width="215" height="64" as="geometry"/></mxCell><mxCell id="n1" value="Reservations: stay and booking" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="390" y="40" width="215" height="64" as="geometry"/></mxCell><mxCell id="n2" value="Payments: money and refunds" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="50" y="225" width="215" height="64" as="geometry"/></mxCell><mxCell id="n3" value="Notifications: message delivery" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="390" y="225" width="215" height="64" as="geometry"/></mxCell><mxCell id="e0" value="query room catalogue" edge="1" parent="1" source="n1" target="n0"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e1" value="correlate by booking ID" edge="1" parent="1" source="n2" target="n1"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e2" value="pass confirmation details" edge="1" parent="1" source="n1" target="n3"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="page-0" name="P05 · Kontekst xaritasi">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="P05 · Kontekst xaritasi" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Har bir modul o‘z biznes qoidalariga va ma’lumotiga egalik qiladi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="rooms" value="Rooms&#10;Xona katalogi va xona ID’lari" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="162" width="305" height="78" />
+        </mxCell>
+        <mxCell id="reservations" value="Reservations&#10;Bandlik qoidasi, bron, bekor qilish" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="162" width="360" height="78" />
+        </mxCell>
+        <mxCell id="payments" value="Payments&#10;To‘lov, provayder ID’si, refund" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1EAF8;strokeColor=#694D87;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="440" width="305" height="78" />
+        </mxCell>
+        <mxCell id="notifications" value="Notifications&#10;Xabar, qayta urinish va yetkazish holati" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="680" y="440" width="360" height="78" />
+        </mxCell>
+        <mxCell id="edge-8" value="Xona katalogini so‘raydi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="reservations" target="rooms">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-9" value="To‘lovni bron ID bilan bog‘laydi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="payments" target="reservations">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-10" value="Tasdiq tafsilotlari" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="reservations" target="notifications">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Aloqa chegara orqali ID yoki hodisa bilan amalga oshadi. Har bir kontekst o‘z jadvallarini boshqaradi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

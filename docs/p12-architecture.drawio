@@ -1,0 +1,333 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="page-0" name="P12 · Bronni qayerdan o‘qiymiz?">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="P12 · Bronni qayerdan o‘qiymiz?" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Yozish asosiy bazaga boradi. O‘qish yo‘nalishini cookie belgilaydi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="writer" value="Maya&#10;Bronni yaratadi: POST /reservations" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="154" width="236" height="78" />
+        </mxCell>
+        <mxCell id="api" value="Hotel API&#10;201 + hotel-wrote-at (5 s)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="429" y="154" width="236" height="78" />
+        </mxCell>
+        <mxCell id="primary" value="Asosiy PostgreSQL&#10;Bron shu yerda saqlanadi" style="shape=cylinder3;boundedLbl=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="818" y="154" width="236" height="78" />
+        </mxCell>
+        <mxCell id="cookie" value="Maya brauzeri&#10;Bronni cookie bilan so‘raydi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="355" width="236" height="78" />
+        </mxCell>
+        <mxCell id="route" value="Cookie haqiqiy va&#10;5 soniyadan yoshmi?" style="rhombus;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="429" y="340" width="236" height="106" />
+        </mxCell>
+        <mxCell id="replica" value="O‘qish replikasi&#10;WAL’ni asinxron qo‘llaydi" style="shape=cylinder3;boundedLbl=1;whiteSpace=wrap;html=0;fillColor=#F1EAF8;strokeColor=#694D87;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="818" y="355" width="236" height="78" />
+        </mxCell>
+        <mxCell id="observer" value="Boshqa brauzer&#10;Cookie yo‘q yoki eskirgan" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="530" width="236" height="78" />
+        </mxCell>
+        <mxCell id="edge-11" value="POST" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="writer" target="api">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" value="INSERT + COMMIT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="api" target="primary">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-13" value="WAL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="primary" target="replica">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-14" value="GET + Cookie" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="cookie" target="route">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-15" value="GET" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="observer" target="route">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="380" y="568" />
+              <mxPoint x="380" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16" value="Ha · primary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="route" target="primary">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="693" y="279" />
+              <mxPoint x="936" y="279" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-17" value="Yo‘q · replica" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="route" target="replica">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-18" value="Ulanish uzilsa primary" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="replica" target="primary">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1050" y="394" />
+              <mxPoint x="1070" y="394" />
+              <mxPoint x="1070" y="192" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Replika kechiksa cookie’siz GET 404 qaytarishi mumkin. Hotel-Read-From javob manbasini ko‘rsatadi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-1" name="P12 · Replika to‘xtaganda">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="P12 · Replika to‘xtaganda" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Bir xil nosozlik. Commit qanday sozlanganiga qarab ikki xil natija." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="async1" value="Asinxron rejim" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="150" width="320" height="78" />
+        </mxCell>
+        <mxCell id="async2" value="Primary commitni tasdiqlaydi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="310" width="320" height="78" />
+        </mxCell>
+        <mxCell id="async3" value="Bron yaratiladi. GET primary’ga qaytadi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="475" width="320" height="78" />
+        </mxCell>
+        <mxCell id="edge-7" value="Replika uzildi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="async1" target="async2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="async2" target="async3">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="sync1" value="remote_apply rejimi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="678" y="150" width="320" height="78" />
+        </mxCell>
+        <mxCell id="sync2" value="Primary replikadan tasdiq kutadi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="678" y="310" width="320" height="78" />
+        </mxCell>
+        <mxCell id="sync3" value="SyncRep. Replika qaytganda commit davom etadi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="678" y="475" width="320" height="78" />
+        </mxCell>
+        <mxCell id="edge-12" value="Replika uzildi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="sync1" target="sync2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="sync2" target="sync3">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Amaliyotdan keyin sozlama asinxron holatga qaytariladi. Replika zaxira nusxaning o‘rnini bosmaydi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-2" name="P12b · Ikki fazali commit">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="P12b · Ikki fazali commit" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Koordinator bron va to‘lov bazalarini bitta bardavom qaror orqali muvofiqlashtiradi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="book" value="Bron PostgreSQL&#10;PREPARE booking" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="155" width="236" height="78" />
+        </mxCell>
+        <mxCell id="coord" value="Koordinator&#10;Ikkala javobni kutadi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="429" y="155" width="236" height="78" />
+        </mxCell>
+        <mxCell id="pay" value="To‘lov PostgreSQL&#10;PREPARE payment" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1EAF8;strokeColor=#694D87;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="818" y="155" width="236" height="78" />
+        </mxCell>
+        <mxCell id="log" value="Qaror jurnali&#10;COMMIT yoki ABORT" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="429" y="333" width="236" height="78" />
+        </mxCell>
+        <mxCell id="done" value="Faza 2&#10;Qaror ikkala bazaga qo‘llanadi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="500" width="320" height="78" />
+        </mxCell>
+        <mxCell id="recover" value="Koordinator to‘xtasa&#10;Operator jurnalni o‘qib tiklaydi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FAE7E7;strokeColor=#A53838;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="739" y="500" width="315" height="78" />
+        </mxCell>
+        <mxCell id="edge-10" value="1 · PREPARE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="coord" target="book">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-11" value="1 · PREPARE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="coord" target="pay">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" value="2 · Qarorni diskka yozish" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="coord" target="log">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-13" value="COMMIT / ROLLBACK PREPARED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="log" target="done">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-14" value="Saqlangan qarorni takrorlash" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="log" target="recover">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="PREPARE’dan keyin tutib turilgan qulf boshqa bronni to‘sishi mumkin. Qaror yozilmagan bo‘lsa tiklash ABORT qiladi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-3" name="P12c · Transactional outbox">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="P12c · Transactional outbox" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Bron va xabar bir tranzaksiyada. Relay tasdiqni olgandan keyin xabarni yuborilgan deb belgilaydi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="db" value="PostgreSQL tranzaksiyasi&#10;Bron + outbox satri" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="160" width="260" height="78" />
+        </mxCell>
+        <mxCell id="relay" value="Relay&#10;Yuborilmagan satrni oladi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="420" y="160" width="260" height="78" />
+        </mxCell>
+        <mxCell id="mq" value="RabbitMQ&#10;Event ID bilan durable queue" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1EAF8;strokeColor=#694D87;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="800" y="160" width="260" height="78" />
+        </mxCell>
+        <mxCell id="sent" value="sent_at&#10;Broker tasdiqlagach yoziladi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="420" y="424" width="260" height="78" />
+        </mxCell>
+        <mxCell id="receiver" value="Qabul qiluvchi&#10;Event ID yagona" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="800" y="424" width="260" height="78" />
+        </mxCell>
+        <mxCell id="crash" value="Relay uzildi&#10;Keyingi urinish shu ID’ni qayta yuboradi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FAE7E7;strokeColor=#A53838;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="424" width="260" height="78" />
+        </mxCell>
+        <mxCell id="edge-10" value="1 · SELECT … SKIP LOCKED" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="db" target="relay">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-11" value="2 · Publish" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="relay" target="mq">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" value="3 · Delivery" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="mq" target="receiver">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-13" value="Broker tasdig‘idan keyin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="relay" target="sent">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-14" value="Tasdiqdan keyin uzilish" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="relay" target="crash">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-15" value="sent_at bo‘sh qoladi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;" edge="1" parent="1" source="crash" target="db">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Labda bitta saqlangan delivery yozuvi bitta simulyatsiya qilingan emailni anglatadi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-4" name="P12c · Saga va kompensatsiya">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="P12c · Saga va kompensatsiya" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Har bir bosqich natijasi PostgreSQL’da saqlanadi. To‘lov xizmatining natijasi alohida bazada qoladi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="reserve" value="RESERVED&#10;Xona band" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="155" width="236" height="78" />
+        </mxCell>
+        <mxCell id="charge" value="CHARGED&#10;To‘lov saqlandi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1EAF8;strokeColor=#694D87;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="155" width="236" height="78" />
+        </mxCell>
+        <mxCell id="finish" value="COMPLETED&#10;Tasdiq xabari navbatda" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="155" width="236" height="78" />
+        </mxCell>
+        <mxCell id="refund" value="REFUND&#10;Pulni qaytarish" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFF0DB;strokeColor=#935515;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="350" width="236" height="78" />
+        </mxCell>
+        <mxCell id="review" value="NEEDS_REVIEW&#10;Operator navbati" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FAE7E7;strokeColor=#A53838;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="350" width="236" height="78" />
+        </mxCell>
+        <mxCell id="release" value="RELEASE → CANCELLED&#10;Bron bekor qilinadi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E4F4E9;strokeColor=#28704B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="350" width="236" height="78" />
+        </mxCell>
+        <mxCell id="edge-10" value="To‘lov olindi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="reserve" target="charge">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-11" value="Tasdiq tayyor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="charge" target="finish">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" value="Tasdiq ishlamadi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="charge" target="refund">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-13" value="Refund muvaffaqiyatli" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="refund" target="release">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-14" value="Refund ishlamadi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="refund" target="review">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-15" value="Operator qayta urinadi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="review" target="refund">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="938" y="506" />
+              <mxPoint x="548" y="506" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-16" value="To‘lov rad etildi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="reserve" target="release">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="To‘lov olingan holatda refund muvaffaqiyatsiz bo‘lsa, saga yordam navbatiga tushadi va bronni band saqlaydi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-5" name="P12c · Version vector">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="760" math="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="P12c · Version vector" style="text;html=0;align=left;fontSize=26;fontStyle=1;fontColor=#183453;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="24" width="1020" height="50" />
+        </mxCell>
+        <mxCell id="subtitle" value="Ikki qurilma bir xil boshlang‘ich holatdan mustaqil tahrir kiritadi." style="text;html=0;align=left;fontSize=14;fontColor=#43556B;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="38" y="73" width="1020" height="36" />
+        </mxCell>
+        <mxCell id="initial" value="Boshlang‘ich bron&#10;Vector {}" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="432" y="135" width="236" height="78" />
+        </mxCell>
+        <mxCell id="desk" value="Resepshn tahriri&#10;{front-desk: 1, mobile: 0}" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#E6F0FF;strokeColor=#28599A;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="100" y="304" width="300" height="78" />
+        </mxCell>
+        <mxCell id="mobile" value="Telefon tahriri&#10;{front-desk: 0, mobile: 1}" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F1EAF8;strokeColor=#694D87;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="700" y="304" width="300" height="78" />
+        </mxCell>
+        <mxCell id="result" value="CONFLICT&#10;Ikkala tahrir saqlanadi" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FAE7E7;strokeColor=#A53838;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="430" y="490" width="236" height="78" />
+        </mxCell>
+        <mxCell id="edge-8" value="Kechroq chiqish" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="initial" target="desk">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-9" value="Ertaroq chiqish" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="initial" target="mobile">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-10" value="front-desk oldinda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="desk" target="result">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-11" value="mobile oldinda" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#43556B;fontColor=#43556B;fontSize=12;strokeWidth=1.6;labelBackgroundColor=#FFFFFF;endArrow=block;" edge="1" parent="1" source="mobile" target="result">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Har bir tahrir bittadan hisoblagichda oldinda. Tizim ikkalasini ko‘rsatadi va tanlovni operatorga qoldiradi." style="rounded=1;whiteSpace=wrap;html=0;fillColor=#F0F3F7;strokeColor=#43556B;fontColor=#182B43;fontSize=14;strokeWidth=1.5;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="645" width="1020" height="58" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
