@@ -104,10 +104,14 @@ def serve(hotel, host="127.0.0.1", port=8080):
 
 if __name__ == "__main__":
     dsn = os.environ.get("DATABASE_URL")
+    durable_email = os.environ.get("HOTEL_OUTBOX") == "1"
+    if durable_email and not dsn:
+        raise SystemExit("HOTEL_OUTBOX requires DATABASE_URL")
     delay = float(os.environ.get("SIMULATED_EMAIL_SECONDS", "0.05"))
-    sender = QueuedSender(lambda booking: time.sleep(delay))
+    sender = None if durable_email else QueuedSender(lambda booking: time.sleep(delay))
     try:
-        hotel = Hotel(store=PostgresStore(dsn) if dsn else None, sender=sender)
+        hotel = Hotel(store=PostgresStore(dsn, outbox=durable_email) if dsn else None,
+                      sender=sender)
         redis_url = os.environ.get("REDIS_URL")
         if redis_url:
             hotel = add_cache(hotel, redis_url)
@@ -122,4 +126,5 @@ if __name__ == "__main__":
             )
         serve(hotel)
     finally:
-        sender.close()
+        if sender is not None:
+            sender.close()

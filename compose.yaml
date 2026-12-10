@@ -14,6 +14,7 @@ services:
       - ./db/009-exclusion.sql:/docker-entrypoint-initdb.d/009.sql:ro
       - ./db/011-idempotency.sql:/docker-entrypoint-initdb.d/011.sql:ro
       - ./db/012-replication.sql:/docker-entrypoint-initdb.d/012.sql:ro
+      - ./db/012c-workflows.sql:/docker-entrypoint-initdb.d/013.sql:ro
     healthcheck:
       test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U hotel -d hotel"]
       interval: 2s
@@ -48,7 +49,16 @@ services:
     ports: ["127.0.0.1:5434:5432"]
     volumes:
       - payment-data:/var/lib/postgresql/data
+  broker:
+    image: rabbitmq:4
+    environment:
+      RABBITMQ_DEFAULT_USER: hotel
+      RABBITMQ_DEFAULT_PASS: broker-local
+    ports: ["127.0.0.1:5672:5672"]
+    volumes:
+      - broker-data:/var/lib/rabbitmq
 volumes:
   primary-data:
   replica-data:
   payment-data:
+  broker-data:

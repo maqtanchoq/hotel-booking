@@ -10,10 +10,11 @@ def reservation_from_row(row):
 
 
 class PostgresStore:
-    def __init__(self, dsn, connect_timeout=5):
+    def __init__(self, dsn, connect_timeout=5, outbox=False):
         import psycopg
 
         self.connect = lambda: psycopg.connect(dsn, connect_timeout=connect_timeout)
+        self.outbox = outbox
 
     def all(self):
         with self.connect() as conn:
@@ -50,6 +51,14 @@ class PostgresStore:
                         (booking.id, booking.guest, booking.room, booking.stay.start,
                          booking.stay.end, booking.status),
                     )
+                    if self.outbox:
+                        from psycopg.types.json import Jsonb
+
+                        conn.execute(
+                            "INSERT INTO booking_outbox (id, booking_id, payload) VALUES (%s, %s, %s)",
+                            (f"booking-confirmed:{booking.id}", booking.id,
+                             Jsonb({"booking_id": booking.id, "guest": booking.guest})),
+                        )
         except ExclusionViolation as error:
             if error.diag.constraint_name == "reservations_no_overlap":
                 raise ValueError("Unavailable") from error
@@ -80,6 +89,7 @@ class PostgresStore:
 
             store = object.__new__(PostgresStore)
             store.connect = shared_connection
+            store.outbox = self.outbox
             booking = operation(store)
             result = [booking.id, booking.guest, booking.room, booking.stay.start.isoformat(),
                       booking.stay.end.isoformat(), booking.status]
