@@ -1,0 +1,13 @@
+{
+  "name": "Hotel Booking · Python + PostgreSQL",
+  "dockerComposeFile": ["../compose.yaml", "compose.yaml"],
+  "service": "workspace",
+  "runServices": ["db", "workspace"],
+  "workspaceFolder": "/workspaces/hotel-booking",
+  "remoteUser": "vscode",
+  "overrideCommand": false,
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "Hotel Booking API", "onAutoForward": "notify" }
+  }
+}

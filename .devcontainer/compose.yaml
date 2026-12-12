@@ -1,0 +1,17 @@
+services:
+  workspace:
+    build:
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    user: vscode
+    working_dir: /workspaces/hotel-booking
+    volumes:
+      - .:/workspaces/hotel-booking:cached
+    environment:
+      DATABASE_URL: postgresql://hotel:hotel-local@db:5432/hotel
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "server.py"]
