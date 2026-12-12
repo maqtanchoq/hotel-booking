@@ -2,6 +2,21 @@
 
 ASDA course portfolio. The course progression and how to demonstrate it are described in the [Uzbek walkthrough](docs/loyiha-tushuntirishi.md).
 
+## GitHub Codespaces demo
+
+On GitHub, open **Code → Codespaces → Create codespace on main**. The workspace starts
+the Python API and PostgreSQL. The **Ports** tab shows the private API on port 8080.
+To show the booking, rejected overlap, and PostgreSQL row in the Codespaces terminal:
+
+```bash
+python -m labs.codespaces_demo
+python -m unittest discover -s tests -v
+```
+
+The demo creates and then cancels its own reservation. Its terminal output shows the
+HTTP responses, the exclusion constraint, and the database row for that reservation.
+See [the demo code](labs/codespaces_demo.py) and [database setup](compose.yaml).
+
 - [P01 — Concert-ticket booking baseline](docs/p01-ticket-baseline.md)
 - [P02 — Process lifecycle lab](docs/p02-process-lifecycle.md)
 - [P03 — Requirements and first hotel model](docs/requirements.md)
